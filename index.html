@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        #chatBox {
+            width: 300px;
+            height: 300px;
+            border: 1px solid #ccc;
+            margin: auto;
+            padding: 10px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        input {
+            width: 200px;
+            padding: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+        }
+
+        .user {
+            color: blue;
+        }
+
+        .bot {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>AI Chatbot 🤖</h2>
+
+    <div id="chatBox"></div>
+
+    <br>
+
+    <input type="text" id="userInput" placeholder="Type message...">
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        function sendMessage() {
+            let userInput = document.getElementById("userInput").value;
+            let chatBox = document.getElementById("chatBox");
+
+            // Show user message
+            chatBox.innerHTML += `<div class="user">You: ${userInput}</div>`;
+
+            fetch("http://127.0.0.1:5000/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message: userInput })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Show bot reply
+                chatBox.innerHTML += `<div class="bot">Bot: ${data.reply}</div>`;
+
+                // Auto scroll
+                chatBox.scrollTop = chatBox.scrollHeight;
+            });
+
+            // Clear input
+            document.getElementById("userInput").value = "";
+        }
+    </script>
+
+</body>
+</html>
